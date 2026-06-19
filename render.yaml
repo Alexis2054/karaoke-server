@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: karaoke-server-alexrumbero
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: KARAOKE_SECRET
+        generateValue: true   # Render genera un token seguro automáticamente
+      - key: NODE_ENV
+        value: production
